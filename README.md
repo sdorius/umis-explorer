@@ -1,5 +1,5 @@
 # UMIS Malaria Explorer
 
-The public website of the UMIS Malaria Explorer, from The SEPP Lab at Iowa State University.
-It holds aggregate estimates from the Uganda Malaria Indicator Surveys and no individual records.
+The public website of the UMIS Malaria Explorer, from the SEPP Lab at Iowa State University.
+It projects aggregate estimates from the Uganda Malaria Indicator Surveys.
 The survey data are available from The DHS Program (https://dhsprogram.com).
