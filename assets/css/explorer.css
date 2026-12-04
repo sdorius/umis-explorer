@@ -1,5 +1,5 @@
 /* UMIS Malaria Explorer. Page structure follows the Iowa Alcohol Insights Platform.
-   The frame takes the SEPP Lab logo's navy and gold, with Iowa State's wordmark and
+   The frame takes the SEL logo's navy and gold, with Iowa State's wordmark and
    Merriweather headings. Chart colors stay with Graphics/MIS_graph_style.do. */
 @import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap");
 :root {
@@ -13,7 +13,10 @@
 }
 body { font-family: Arial, Helvetica, sans-serif; color: var(--ume-ink); }
 .ume-masthead { background: #fff; display: flex; align-items: center; gap: 14px; padding: 9px 20px; flex-wrap: wrap; }
-.ume-mark { height: 46px; width: auto; }
+.ume-mark { height: 50px; width: auto; }
+.ume-lab-about { display: flow-root; }
+.ume-sel-logo { float: right; width: 170px; height: auto; margin: 0 0 8px 18px; }
+@media (max-width: 600px) { .ume-sel-logo { float: none; display: block; margin: 6px 0 10px; } }
 .ume-isu { height: 15px; width: auto; max-width: 100%; margin-left: auto; }
 .ume-lab { display: grid; line-height: 1.25; min-width: 0; flex: 1 1 240px; }
 .ume-lab a { font-family: Merriweather, Georgia, serif; font-weight: 700; font-size: 14.5px; color: var(--ume-ink); text-decoration: none; }
