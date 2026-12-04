@@ -30,7 +30,8 @@
       const bold = r.reg === S.reg ? ' font-weight="700"' : "";
       s += `<g data-tip="${U.esc(tip)}"><rect x="0" y="${y - rh / 2}" width="${W}" height="${rh}" fill="${r.reg === S.reg ? "var(--ume-tip)" : "transparent"}"/><text x="${lab - 8}" y="${y + 4}" font-size="12.5" text-anchor="end"${bold}>${names[r.reg]}</text><line stroke="var(--ume-ci)" stroke-width="3" x1="${x(r.s_kids)}" x2="${x(r.s_pos)}" y1="${y}" y2="${y}"/><circle cx="${x(r.s_kids)}" cy="${y}" r="4.5" fill="var(--ume-slate)" stroke="#fff"/><circle cx="${x(r.s_pos)}" cy="${y}" r="4.5" fill="var(--ume-t4)" stroke="#fff"/></g>`;
     });
-    el.innerHTML = `${s}</svg>`;
+    el.innerHTML = `${s}</svg>${U.dtable(el, ["Subregion", "% of children tested", "% of RDT-positive children", "95% CI"],
+      rows.map((r) => [names[r.reg], U.fmt(r.s_kids), U.fmt(r.s_pos), `${U.fmt(r.lb)}-${U.fmt(r.ub)}`]), "Each subregion's share of children tested and of RDT-positive children")}`;
   }
 
   /* Odds ratios on a log scale. A row may carry raw, a lighter comparison marker. */
@@ -44,13 +45,15 @@
     ticks.forEach((t) => { s += `<line class="${t === 1 ? "ref" : "ax"}" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${H - 18}"/><text class="m" x="${x(t)}" y="${H - 5}" font-size="10.5" text-anchor="middle">${t}</text>`; });
     rows.forEach((r, i) => {
       const y = top + rh * i + rh / 2, tip = `${r.name}: odds ratio ${U.fmt(r.or, 2)} (95% CI ${U.fmt(r.lb, 2)}-${U.fmt(r.ub, 2)})${r.raw != null ? `; raw ${U.fmt(r.raw, 2)}` : ""}`;
-      s += `<g data-tip="${U.esc(tip)}"><rect x="0" y="${y - rh / 2}" width="${W}" height="${rh}" fill="transparent"/><text x="${lab - 8}" y="${y + 4}" font-size="12" text-anchor="end">${U.esc(r.name)}</text>`;
+      s += `<g data-tip="${U.esc(tip)}"><rect x="0" y="${y - rh / 2}" width="${W}" height="${rh}" fill="transparent"/><text x="${lab - 8}" y="${y + 4}" font-size="12" text-anchor="end">${U.esc(U.fitLab(r.name, lab))}</text>`;
       s += `<line class="ci" x1="${x(r.lb)}" x2="${x(r.ub)}" y1="${y}" y2="${y}"/>`;
       if (r.raw != null) s += `<circle cx="${x(r.raw)}" cy="${y}" r="4" fill="#fff" stroke="var(--ume-slate)" stroke-width="1.5"/>`;
       s += `<circle cx="${x(r.or)}" cy="${y}" r="4.5" fill="var(--ume-busoga)" stroke="#fff" stroke-width=".6"/>`;
       s += `<text class="m" x="${x(r.ub) + 6}" y="${y + 4}" font-size="11" style="paint-order:stroke;stroke:#fff;stroke-width:3px">${U.fmt(r.or, 2)}</text></g>`;
     });
-    el.innerHTML = `${s}</svg>`;
+    const raw = rows.some((r) => r.raw != null);
+    el.innerHTML = `${s}</svg>${U.dtable(el, ["", "Odds ratio", "95% CI", ...(raw ? ["Raw odds ratio"] : [])],
+      rows.map((r) => [r.name, U.fmt(r.or, 2), `${U.fmt(r.lb, 2)}-${U.fmt(r.ub, 2)}`, ...(raw ? [U.fmt(r.raw, 2)] : [])]), title)}`;
   }
 
   function drawModels() {
@@ -64,7 +67,8 @@
       ["irs", "Dwelling sprayed, vs not sprayed", `Predicted if all dwellings were sprayed: ${U.fmt(pred("a_irs", 1))}%; if none were: ${U.fmt(pred("a_irs", 0))}%`],
       ["wlth", "Wealth, vs poorest fifth", "Filled dot: full model. Open dot: raw."],
       ["hou", "Housing, vs all finished", "Filled dot: full model. Open dot: raw."]];
-    U.$("adj-panels").innerHTML = PANELS.map(([k, t, note]) => `<div class="ume-panel"><h3>${t}</h3><div id="o-${k}"></div><p class="ume-cap">${note}</p></div>`).join("");
+    const testName = S.out === "mic" ? "microscopy" : "RDT";
+    U.$("adj-panels").innerHTML = PANELS.map(([k, t, note]) => `<div class="ume-panel" data-fig="Adjusted odds of a positive ${testName} test, children 6-59 months, UMIS 2024" data-fig-notes="#adj-cap"><h3>${t}</h3><div id="o-${k}"></div><p class="ume-cap">${note}</p></div>`).join("");
     odds(U.$("o-itn"), ladder("a_itn"), "Odds ratio for ITN use at each adjustment step");
     odds(U.$("o-irs"), ladder("a_irs"), "Odds ratio for spraying at each adjustment step");
     odds(U.$("o-wlth"), paired("a_wlth", WEALTH), "Adjusted and raw odds ratios by wealth");
@@ -84,7 +88,8 @@
     const all = attrs.filter((r) => r.group === "children" && r.outcome === S.out && r.reg === S.reg);
     const hi = all.reduce((m, r) => Math.max(m, r.ub == null ? (r.b || 0) : r.ub), 0);
     const max = hi <= 50 ? 50 : 100;
-    U.$("panels").innerHTML = panels.map(([a, t]) => `<div class="ume-panel"><h3>${t}</h3><div id="p-${a}"></div></div>`).join("");
+    const here0 = S.reg === 0 ? "Uganda" : names[S.reg], testName = S.out === "mic" ? "microscopy" : "RDT";
+    U.$("panels").innerHTML = panels.map(([a, t]) => `<div class="ume-panel" data-fig="Children 6-59 months positive by ${testName}, ${U.esc(here0)}, UMIS 2024"><h3>${t}</h3><div id="p-${a}"></div></div>`).join("");
     panels.forEach(([a, t]) => {
       const rows = all.filter((r) => r.attr === a).map((r) => ({ ...r, name: r.label }));
       const el = U.$(`p-${a}`);
@@ -105,8 +110,6 @@
     const b = e.target.closest("button");
     if (b) { S.out = b.dataset.out; draw(); }
   });
-  let timer;
-  window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(draw, 180); });
-  U.tooltips();
+  U.onResize(draw);
   draw();
 })();

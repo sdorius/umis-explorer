@@ -46,11 +46,14 @@
     U.$("round").hidden = !hasPast;
     U.$("round").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.round) === S.round)));
     U.choropleth(U.$("map"), geo, E[key], { title: meta.lab, sel: S.sel, unit });
-    U.dots(U.$("rank"), r, { title: meta.lab, ref: u.b, sel: S.sel, unit, max: meta.pct === 1 ? null : 3 });
+    /* the page table below lists every subregion, so the ranked chart needs no table of its own */
+    U.dots(U.$("rank"), r, { title: meta.lab, ref: u.b, sel: S.sel, unit, max: meta.pct === 1 ? null : 3, table: false });
+    U.$("fig-map").dataset.fig = `${meta.lab}, UMIS ${S.round}: map by subregion`;
+    U.$("fig-rank").dataset.fig = `${meta.lab}, UMIS ${S.round}: subregions ranked`;
     U.$("say").innerHTML = summary(r, u, unit);
     U.$("cap").innerHTML = U.caption(`Lines show 95% confidence intervals, and the dashed line marks Uganda. Denominator: ${U.esc(meta.denominator.toLowerCase())}. Busoga and Bunyoro keep their colors and markers in every view. Rankings are descriptive.${S.round === 2018 ? " Refugee settlements are excluded. Compare rounds with care, since fieldwork season can differ." : ""}`, `UMIS ${S.round}.`);
-    U.$("table").innerHTML = `<table class="ume-t"><tr><th>Subregion</th><th class="n">Estimate</th><th class="n">95% CI</th><th class="n">Cases</th></tr>${
-      withTotals().map((e) => `<tr><td>${e.name}</td><td class="n">${U.show(e)}</td><td class="n">${U.interval(e)}</td><td class="n">${Number(e.n).toLocaleString("en-US")}</td></tr>`).join("")}</table>`;
+    U.$("table").innerHTML = `<table class="ume-t"><caption class="sr-only">${U.esc(meta.lab)}, UMIS ${S.round}, by subregion</caption><tr><th scope="col">Subregion</th><th class="n" scope="col">Estimate</th><th class="n" scope="col">95% CI</th><th class="n" scope="col">Cases</th></tr>${
+      withTotals().map((e) => `<tr><th scope="row" class="rh">${e.name}</th><td class="n">${U.show(e)}</td><td class="n">${U.interval(e)}</td><td class="n">${Number(e.n).toLocaleString("en-US")}</td></tr>`).join("")}</table>`;
     U.setParams({ key, reg: S.sel });
   }
 
@@ -71,8 +74,6 @@
     a.click();
     URL.revokeObjectURL(a.href);
   });
-  let timer;
-  window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(draw, 180); });
-  U.tooltips();
+  U.onResize(draw);
   draw();
 })();

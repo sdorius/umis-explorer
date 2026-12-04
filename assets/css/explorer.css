@@ -1,7 +1,8 @@
 /* UMIS Malaria Explorer. Page structure follows the Iowa Alcohol Insights Platform.
    The frame takes the SEL logo's navy and gold, with Iowa State's wordmark and
    Merriweather headings. Chart colors stay with Graphics/MIS_graph_style.do. */
-@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap");
+/* Merriweather (SIL Open Font License, assets/fonts/OFL.txt), hosted with the site: no request to Google */
+@font-face { font-family: Merriweather; font-style: normal; font-weight: 300 900; font-display: swap; src: url("../fonts/merriweather-latin.woff2") format("woff2"); }
 :root {
   --ume-ink: #24313b; --ume-muted: #5b6770; --ume-line: #d7dde1; --ume-paper: #ffffff;
   --ume-navy: #243f60; --ume-gold: #c4a447;
@@ -12,6 +13,7 @@
   --ume-t1: #1c3a5a; --ume-t2: #5f86ab; --ume-t3: #d9ab2f; --ume-t4: #d05a3e;
 }
 body { font-family: Arial, Helvetica, sans-serif; color: var(--ume-ink); }
+a { color: var(--ume-navy); }
 .ume-masthead { background: #fff; display: flex; align-items: center; gap: 14px; padding: 9px 20px; flex-wrap: wrap; }
 .ume-mark { height: 50px; width: auto; }
 .ume-lab-about { display: flow-root; }
@@ -88,7 +90,6 @@ table.ume-t tr.dom td { font-weight: 700; color: var(--ume-title); padding-top: 
 .ume svg .ref { stroke: var(--ume-slate); stroke-dasharray: 3 3; }
 .ume svg .ci { stroke: var(--ume-ci); stroke-width: 2; }
 .ume svg [data-reg] { cursor: pointer; }
-.ume svg [data-reg]:focus-visible { outline: 2px solid var(--ume-title); }
 .ume-poly { stroke: #fff; stroke-width: 1; }
 .ume-poly.sel { stroke: var(--ume-ink); stroke-width: 2.4; }
 .ume-tooltip { position: fixed; z-index: 1000; background: var(--ume-ink); color: #fff; padding: 6px 9px; border-radius: 4px; font-size: 12.5px; max-width: 260px; pointer-events: none; line-height: 1.35; }
@@ -96,7 +97,6 @@ table.ume-t tr.dom td { font-weight: 700; color: var(--ume-title); padding-top: 
 .ume-seg[hidden] { display: none; }
 .ume-seg button { border: 0; background: var(--ume-paper); color: var(--ume-ink); padding: 6px 11px; font-size: 13px; cursor: pointer; }
 .ume-seg button[aria-pressed="true"] { background: var(--ume-title); color: #fff; font-weight: 600; }
-.ume-seg button:focus-visible { outline: 2px solid var(--ume-title); outline-offset: -2px; }
 .ume-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .ume-panels.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ume-panel { border: 1px solid var(--ume-line); border-radius: 6px; padding: 10px; min-width: 0; display: grid; gap: 4px; align-content: start; }
@@ -123,3 +123,68 @@ table.ume-t tr.dom td { font-weight: 700; color: var(--ume-title); padding-top: 
 }
 /* Each page opens with its own intro block */
 #title-block-header { display: none; }
+
+/* ---------- Standards carried over from the ATUS Explorer (2026-12-04): WCAG 2.1 AA, wayfinding, small screens ---------- */
+#quarto-header .dropdown-menu .dropdown-item { color: var(--ume-ink); }
+#quarto-header .dropdown-menu .dropdown-item.active, #quarto-header .dropdown-menu .dropdown-item:active { background: var(--ume-tip); color: var(--ume-navy); font-weight: 700; }
+/* focus ring: navy with a white halo, visible on white, gray and colored backgrounds; white on the navy bar */
+.ume :focus-visible, .ume-masthead :focus-visible { outline: 3px solid var(--ume-navy); outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
+.ume svg :focus-visible { outline: 3px solid var(--ume-navy); outline-offset: 1px; box-shadow: none; }
+.ume-seg button:focus-visible { outline-offset: -3px; box-shadow: none; }
+#quarto-header .navbar :focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: none; }
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 3000; background: var(--ume-navy); color: #fff; padding: 8px 14px; border-radius: 4px; font-weight: 700; text-decoration: none; }
+.skip-link:focus { top: 8px; color: #fff; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* tappable marks need a pointer cursor for iPhone Safari to send the tap */
+[data-kb], [data-reg] { cursor: pointer; }
+@media (hover: none) { [data-tip] { cursor: pointer; } }
+.ume-tooltip { white-space: pre-line; box-shadow: 0 2px 8px rgba(0,0,0,.2); max-width: 300px; }
+table.ume-t th.rh, table.ume-t th[scope="row"] { font-weight: 400; color: var(--ume-ink); text-align: left; font-size: 14px; border-bottom: 1px solid var(--ume-line); padding: 6px 9px; }
+.ume-heat th[scope="row"] { font-weight: 400; }
+.ume-heat tr.t th { border-top: 2px solid var(--ume-line); font-weight: 700; }
+.ume-btns { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+/* "Show the numbers" tables under charts */
+.ume-dtable { margin-top: 4px; font-size: 13px; }
+.ume-dtable > summary { color: var(--ume-navy); font-weight: 700; font-size: 12.5px; cursor: pointer; width: max-content; max-width: 100%; }
+.ume-dtable > summary:hover { text-decoration: underline; }
+.ume-dtable table.ume-t { margin-top: 6px; font-size: 12.5px; }
+.ume-dtable table.ume-t th, .ume-dtable table.ume-t td { padding: 4px 7px; font-size: 12.5px; }
+/* wayfinding: menu label, first-visit pointer, previous / next */
+@media (max-width: 991.98px) { #quarto-header .navbar .navbar-toggler { display: inline-flex; align-items: center; gap: 7px; } }
+#quarto-header .navbar .navbar-toggler .tog-lbl { color: #fff; font-size: 15px; font-weight: 700; letter-spacing: .02em; }
+.ume-menutip { position: absolute; z-index: 1100; max-width: 300px; background: #fff; border: 1.5px dashed #c8102e; border-radius: 6px; padding: 9px 30px 9px 12px; font-size: 14px; line-height: 1.4; color: var(--ume-ink); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.ume-menutip::before { content: ""; position: absolute; top: -9px; left: 18px; border: 8px solid transparent; border-top: 0; border-bottom-color: #c8102e; }
+.ume-menutip .lead { color: #c8102e; font-weight: 700; font-size: inherit; line-height: inherit; }
+.ume-menutip button { position: absolute; top: 3px; right: 5px; border: 0; background: none; font-size: 19px; line-height: 1; color: var(--ume-muted); cursor: pointer; padding: 2px 5px; }
+.ume-nextprev { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--ume-line); }
+.ume-nextprev a { display: grid; gap: 1px; border: 1px solid var(--ume-line); border-radius: 6px; padding: 9px 14px; text-decoration: none; color: var(--ume-navy); font-weight: 700; font-size: 14.5px; background: #fff; min-width: 0; }
+.ume-nextprev a:hover { border-color: var(--ume-navy); background: var(--ume-tip); }
+.ume-nextprev a small { color: var(--ume-muted); font-weight: 400; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+.ume-nextprev .next { text-align: right; margin-left: auto; }
+/* Download PNG */
+.ume-fig { min-width: 0; }
+.ume-figbar { display: flex; justify-content: flex-end; margin-top: 6px; }
+.ume-figdl { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--ume-navy); background: #fff; border: 1px solid var(--ume-navy); border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+.ume-figdl::before { content: ""; width: 12px; height: 12px; flex: none; background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1v9M4 6.5 8 10.5 12 6.5M2 14h12' fill='none' stroke='%23243f60' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.ume-figdl:hover { background: var(--ume-tip); }
+.ume-figdl:disabled { opacity: .7; cursor: progress; }
+.figexport { gap: 0; }
+.figexport > * + * { margin-top: 10px; }
+.figexport .figtitle { margin: 2px 0 0; font-size: 19px; font-family: Merriweather, Georgia, serif; color: var(--ume-title); }
+.figexport .figshow { margin: 4px 0 0; font-size: 13px; color: var(--ume-ink); }
+.figexport .figbody > .ume-panel { border: 0; padding: 0; }
+.figexport .fignotes { margin-top: 12px; }
+.figexport .figcredit { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--ume-line); font-size: 11.5px; color: var(--ume-muted); }
+/* 404 page */
+.ume-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ume-muted); }
+/* phones: logo and lab name on one row, the Iowa State wordmark below; tiles in one column */
+@media (max-width: 600px) {
+  .ume-masthead { gap: 6px 12px; padding: 8px 14px; }
+  .ume-mark { height: 42px; }
+  .ume-lab { flex-basis: calc(100% - 80px); }
+  .ume-isu { height: 12px; margin-left: 0; max-width: 52%; }
+  .ume-ctl { align-items: stretch; }
+  .ume-ctl label, .ume-ctl select { width: 100%; }
+}
+@media (max-width: 420px) { .ume-tiles { grid-template-columns: minmax(0, 1fr); } .ume-tile { min-height: 0; } }

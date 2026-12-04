@@ -35,13 +35,14 @@
   function draw() {
     pick.value = S.reg;
     U.$("heading").textContent = `${names[S.reg]} at a glance`;
+    U.$("fig-table").dataset.fig = `${names[S.reg]} at a glance: every indicator against Uganda, UMIS 2024`;
     const doms = [...new Set(ind.map((i) => i.dom))];
     const body = doms.map((d) => `<tr class="dom"><td colspan="7">${U.esc(d)}</td></tr>${ind.filter((i) => i.dom === d).map((i) => {
       const e = E[i.key][S.reg], u = E[i.key][0], v = versus(e, u);
       const bold = v === "Higher" || v === "Lower" ? ' style="font-weight:700"' : "";
-      return `<tr><td>${U.esc(i.lab)}</td><td class="n"${bold}>${U.show(e)}</td><td class="n">${U.interval(e)}</td><td class="n">${U.fmt(u.b)}</td><td>${v}</td><td class="n">${position(i.key, S.reg)}</td><td>${i.pct === 1 ? spark(e, u) : ""}</td></tr>`;
+      return `<tr><th scope="row" class="rh">${U.esc(i.lab)}</th><td class="n"${bold}>${U.show(e)}</td><td class="n">${U.interval(e)}</td><td class="n">${U.fmt(u.b)}</td><td>${v}</td><td class="n">${position(i.key, S.reg)}</td><td>${i.pct === 1 ? spark(e, u) : ""}</td></tr>`;
     }).join("")}`).join("");
-    U.$("table").innerHTML = `<table class="ume-t"><tr><th>Indicator</th><th class="n">${names[S.reg]}</th><th class="n">95% CI</th><th class="n">Uganda</th><th>Against Uganda</th><th class="n">Position of 15</th><th>0 to 100, tick marks Uganda</th></tr>${body}</table>`;
+    U.$("table").innerHTML = `<table class="ume-t"><caption class="sr-only">${names[S.reg]} against Uganda on every indicator, UMIS 2024</caption><tr><th scope="col">Indicator</th><th class="n" scope="col">${names[S.reg]}</th><th class="n" scope="col">95% CI</th><th class="n" scope="col">Uganda</th><th scope="col">Against Uganda</th><th class="n" scope="col">Position of 15</th><th scope="col">0 to 100, tick marks Uganda</th></tr>${body}</table>`;
     U.$("cap").innerHTML = U.caption(`Percentages, except the mean number of methods. Higher or Lower means the interval excludes the Uganda value, which is a screen and not a formal test. Position 1 is the highest value, whether or not high is favorable. ${S.reg === 16 ? "Refugee settlements are a separate sample with their own weights, so they are not ranked. Compare with Uganda with care: about 20 clusters and a different population." : `${meta.sample}.`}`);
     U.setParams({ reg: S.reg });
   }

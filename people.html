@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a8d7697af980afb29538c3325e372fb7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-60e85162def248460f4b0fb729ed3a22.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -73,9 +73,25 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<meta name="theme-color" content="#243f60">
+<meta name="description" content="Malaria, prevention and what people know and believe, across Uganda's subregions: an interactive explorer of the Uganda Malaria Indicator Surveys from the Social Ecology Lab at Iowa State University.">
+<meta property="og:description" content="Malaria, prevention and what people know and believe, across Uganda’s subregions: an interactive explorer of the Uganda Malaria Indicator Surveys from the Social Ecology Lab at Iowa State University.">
+<meta name="twitter:description" content="Malaria, prevention and what people know and believe, across Uganda’s subregions: an interactive explorer of the Uganda Malaria Indicator Surveys from the Social Ecology Lab at Iowa State University.">
 
 
 <link rel="stylesheet" href="assets/css/explorer.css">
+<meta property="og:title" content="People and Risk – UMIS Malaria Explorer">
+<meta property="og:image" content="https://sdorius.github.io/umis-malaria-explorer/assets/brand/share.png">
+<meta property="og:site_name" content="UMIS Malaria Explorer">
+<meta property="og:image:alt" content="UMIS Malaria Explorer: malaria and prevention across Uganda's subregions. Social Ecology Lab, Iowa State University.">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="People and Risk – UMIS Malaria Explorer">
+<meta name="twitter:image" content="https://sdorius.github.io/umis-malaria-explorer/assets/brand/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -103,22 +119,44 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./insights.html"> 
 <span class="menu-text">Insights</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./places.html"> 
-<span class="menu-text">Places</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-explore" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Explore</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-explore">    
+        <li>
+    <a class="dropdown-item" href="./places.html">
+ <span class="dropdown-text">Map and rank subregions</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="./people.html" aria-current="page"> 
-<span class="menu-text">People</span></a>
+        <li>
+    <a class="dropdown-item" href="./people.html">
+ <span class="dropdown-text">Who is at risk</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./kap.html"> 
-<span class="menu-text">KAP</span></a>
+        <li>
+    <a class="dropdown-item" href="./profile.html">
+ <span class="dropdown-text">Subregion profile</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./profile.html"> 
-<span class="menu-text">Profile</span></a>
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-knowledge" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Knowledge</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-knowledge">    
+        <li>
+    <a class="dropdown-item" href="./kap.html">
+ <span class="dropdown-text">Knowledge, attitudes and practice by subregion</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./kap.html?view=know">
+ <span class="dropdown-text">What women know about prevention</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./kap.html?view=beliefs">
+ <span class="dropdown-text">Beliefs and norms</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./learn.html"> 
 <span class="menu-text">Learn</span></a>
@@ -141,6 +179,7 @@ ul.task-list li input[type="checkbox"] {
     
 <!-- main -->
 <main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">People and Risk</h1></header>
+<a class="skip-link" href="#quarto-document-content">Skip to main content</a>
 <div class="ume-masthead" id="ume-masthead">
   <img class="ume-mark" src="assets/brand/sel-logo-mark.png" alt="Social Ecology Lab logo">
   <span class="ume-lab"><a href="https://faculty.sites.iastate.edu/sdorius/social-ecology-lab">Social Ecology Lab (SEL)</a>
@@ -165,7 +204,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="ume" id="people">
   <div class="ume-intro"><h1>Who is at risk?</h1>
   <p>Compare the share of children testing positive across household, place and child attributes. Each panel uses the same scale.</p></div>
-  <div class="ume-ctl"><label for="geo">Show<select id="geo"></select></label><div class="ume-seg" id="test" role="group" aria-label="Malaria test"><button type="button" data-out="rdt">RDT</button><button type="button" data-out="mic">Microscopy</button></div></div>
+  <div class="ume-ctl"><label for="geo">Show<select id="geo"></select></label><div class="ume-seg" id="test" role="group" aria-label="Malaria test"><button type="button" data-out="rdt">RDT</button><button type="button" data-out="mic">Microscopy</button></div><button type="button" class="ume-btn" data-share="">Copy link to this view</button></div>
   <div class="ume-panels" id="panels"></div>
   <div class="ume-warn"><b>Read the net and spraying panels with care.</b> Nets and spraying are directed to places with more malaria, so a raw comparison does not measure protection. See the adjusted models below.</div>
   <div class="ume" id="adjusted">
@@ -174,9 +213,11 @@ ul.task-list li input[type="checkbox"] {
     <div class="ume-say" id="adj-say"></div>
     <p class="ume-cap" id="adj-cap"></p>
   </div>
+  <div class="ume-fig" data-fig="">
   <h2>Where are the children who test positive?</h2>
   <div id="burden"></div>
   <div class="ume-key"><span><i style="background:var(--ume-slate)"></i>Share of all children tested</span><span><i style="background:var(--ume-t4)"></i>Share of RDT-positive children</span></div>
+  </div>
   <p class="ume-cap" id="cap"></p>
 </div>
 <script src="assets/js/core.js"></script>
@@ -251,7 +292,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/sdorius\.github\.io\/umis-malaria-explorer\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -588,7 +629,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Social Demography • Field Epidemiology • Social Determinants of Health</p>
 </div>
     <div class="nav-footer-right">
-<p>Aggregate survey estimates only. No individual records.</p>
+<p>Data from the Uganda Malaria Indicator Surveys, obtained through <a href="https://dhsprogram.com">The DHS Program</a>. Aggregate estimates only; no individual records. Not produced or endorsed by The DHS Program or the Government of Uganda.</p>
 </div>
   </div>
 </footer>
