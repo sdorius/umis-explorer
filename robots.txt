@@ -1,1 +1,1 @@
-Sitemap: https://sdorius.github.io/umis-malaria-explorer/sitemap.xml
+Sitemap: https://sdorius.github.io/umis-explorer/sitemap.xml
