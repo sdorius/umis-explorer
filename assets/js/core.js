@@ -1,4 +1,4 @@
-/* Shared data loading, drawing and page behavior for the UMIS Malaria Explorer.
+/* Shared data loading, drawing and page behavior for the Uganda Malaria Explorer.
    Pages read only the aggregate JSON in assets/data, written by R/05_export.R.
    Accessibility, wayfinding and figure downloads follow the ATUS Explorer (2026-12-04). */
 window.UME = (() => {
@@ -360,7 +360,7 @@ window.UME = (() => {
       const today = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
       host.className = "ume figexport";
       host.style.cssText = `position:absolute;left:-20000px;top:0;width:${W}px;max-width:none;display:block;background:#fff;padding:22px 24px 18px`;
-      host.innerHTML = `<h2 class="figtitle">${esc(title)}</h2>${choices.length ? `<p class="figshow">Showing: ${esc(choices.join(" · "))}</p>` : ""}<div class="figbody"></div><div class="figadds"></div>${notes ? `<p class="ume-cap fignotes">${notes}</p>` : ""}<p class="figcredit">UMIS Malaria Explorer, Social Ecology Lab, Iowa State University · ${esc(url)} · Downloaded ${esc(today)}</p>`;
+      host.innerHTML = `<h2 class="figtitle">${esc(title)}</h2>${choices.length ? `<p class="figshow">Showing: ${esc(choices.join(" · "))}</p>` : ""}<div class="figbody"></div><div class="figadds"></div>${notes ? `<p class="ume-cap fignotes">${notes}</p>` : ""}<p class="figcredit">Uganda Malaria Explorer, Social Ecology Lab, Iowa State University · ${esc(url)} · Downloaded ${esc(today)}</p>`;
       host.querySelector(".figbody").appendChild(body);
       adds.forEach((a) => host.querySelector(".figadds").appendChild(a));
       host.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
