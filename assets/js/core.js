@@ -14,8 +14,10 @@ window.UME = (() => {
       if (!r.ok) throw new Error(`${f}: ${r.status}`);
       return r.json();
     });
-    const [ind, est, reg, meta, geo] = await Promise.all([get("indicators.json"), get("estimates.json"),
-      get("regions.json"), get("meta.json"), withGeo ? get("subregions.geojson") : null]);
+    const [ind, est, reg, meta, geo, lake] = await Promise.all([get("indicators.json"), get("estimates.json"),
+      get("regions.json"), get("meta.json"), withGeo ? get("subregions.geojson") : null,
+      withGeo ? get("lake.geojson") : null]);
+    if (geo) geo.lake = lake;
     const E = {};
     est.forEach((r) => { (E[r.key] = E[r.key] || {})[r.reg] = r; });
     const names = {};
@@ -132,11 +134,25 @@ window.UME = (() => {
     const lo = Math.min(...vals), hi = Math.max(...vals), step = (hi - lo) / 5 || 1;
     const klass = (v) => Math.min(4, Math.floor((v - lo) / step));
     let s = `<svg viewBox="0 0 580 600" width="100%" role="group" aria-label="Map of ${esc(opts.title)} by subregion. Each subregion is a button that highlights it.">`;
+    /* Lake demarcation style: Lake Victoria (Uganda) as its own area, subregions as land only */
+    const lake = geo.lake ? geo.lake.features : [];
+    lake.filter((f) => f.properties.kind === "lake").forEach((f) => {
+      s += `<path class="ume-lake" d="${pathOf(f.geometry)}" aria-hidden="true"/>`;
+    });
     geo.features.forEach((f) => {
       const r = f.properties.reg, e = est[r], has = e && e.b != null;
       const u = opts.unit == null ? "%" : opts.unit;
       const tip = `${f.properties.name}: ${has ? `${show(e)}${u} (95% CI ${interval(e)})` : "suppressed"}`;
       s += `<path class="ume-poly${opts.sel === r ? " sel" : ""}" d="${pathOf(f.geometry)}" fill="${has ? CIVIDIS[klass(e.b)] : "#e2e5e7"}" data-reg="${r}" data-tip="${esc(tip)}" tabindex="0" role="button" aria-pressed="${opts.sel === r}" aria-label="${esc(tip)}"/>`;
+    });
+    /* dashed lines mark the lake parts of South Buganda, North Buganda and Busoga */
+    lake.filter((f) => f.properties.kind === "edge").forEach((f) => {
+      s += `<path class="ume-lake-edge" d="${pathOf(f.geometry)}" aria-hidden="true"/>`;
+    });
+    lake.filter((f) => f.properties.kind === "lake").forEach((f) => {
+      const x = ((f.properties.lx - X0) * SCALE).toFixed(0), y = (Y0 - f.properties.ly) * SCALE;
+      s += `<text class="ume-lake-lab" x="${x}" y="${(y - 8).toFixed(0)}" text-anchor="middle" font-size="14" font-style="italic" fill="rgb(70,110,150)" aria-hidden="true">Lake</text>`
+        + `<text class="ume-lake-lab" x="${x}" y="${(y + 8).toFixed(0)}" text-anchor="middle" font-size="14" font-style="italic" fill="rgb(70,110,150)" aria-hidden="true">Victoria</text>`;
     });
     geo.features.forEach((f) => {
       const r = f.properties.reg, e = est[r];

@@ -92,6 +92,10 @@ table.ume-t tr.dom td { font-weight: 700; color: var(--ume-title); padding-top: 
 .ume svg [data-reg] { cursor: pointer; }
 .ume-poly { stroke: #fff; stroke-width: 1; }
 .ume-poly.sel { stroke: var(--ume-ink); stroke-width: 2.4; }
+/* Lake demarcation style (as in the Stata maps): lake fill 215 230 240, gray dashed lake parts */
+.ume-lake { fill: rgb(215, 230, 240); stroke: #b4b9bd; stroke-width: .6; pointer-events: none; }
+.ume-lake-edge { fill: none; stroke: #8f979c; stroke-width: 1; stroke-dasharray: 4 3; pointer-events: none; }
+.ume-lake-lab { pointer-events: none; paint-order: stroke; stroke: rgb(215, 230, 240); stroke-width: 3px; }
 .ume-tooltip { position: fixed; z-index: 1000; background: var(--ume-ink); color: #fff; padding: 6px 9px; border-radius: 4px; font-size: 12.5px; max-width: 260px; pointer-events: none; line-height: 1.35; }
 .ume-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--ume-line); border-radius: 5px; overflow: hidden; }
 .ume-seg[hidden] { display: none; }
