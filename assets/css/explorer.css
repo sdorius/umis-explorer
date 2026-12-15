@@ -1,6 +1,6 @@
 /* Uganda Malaria Explorer. Page structure follows the Iowa Alcohol Insights Platform.
    The frame takes the SEL logo's navy and gold, with Iowa State's wordmark and
-   Merriweather headings. Chart colors stay with Graphics/MIS_graph_style.do. */
+   Merriweather headings. Chart colors stay with Shared/graphics/MIS_graph_style.do. */
 /* Merriweather (SIL Open Font License, assets/fonts/OFL.txt), hosted with the site: no request to Google */
 @font-face { font-family: Merriweather; font-style: normal; font-weight: 300 900; font-display: swap; src: url("../fonts/merriweather-latin.woff2") format("woff2"); }
 :root {
